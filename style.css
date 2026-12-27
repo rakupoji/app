@@ -1,0 +1,347 @@
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;background:#e9eef2;color:#243341}button,.button{font:inherit;cursor:pointer;border:1px solid #c5d4dd;border-radius:7px;background:#f5f9fb;padding:9px;color:#24475b}button:focus-visible,summary:focus-visible{outline:3px solid orange}header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 18px;background:#fff;border-bottom:1px solid #cdd8df;flex-wrap:wrap}.brand{font-size:24px;color:#1599d6;white-space:nowrap}.brand span{color:#ef9800}.brand small{font-size:12px;color:#82909b}nav{display:flex;gap:7px;flex-wrap:wrap}nav button,nav .button{font-size:13px}main{display:grid;grid-template-columns:minmax(0,1fr) 265px;min-height:calc(100vh - 75px)}.editor{padding:20px;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column}.paper{width:min(100%,900px);aspect-ratio:1.414;background:#fff;position:relative;overflow:hidden;box-shadow:0 3px 18px #233d4b1c;touch-action:none;user-select:none}.photo-layer,.items-layer{position:absolute;inset:0;pointer-events:none}.photo-layer{z-index:1}.items-layer{z-index:2}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#8796a2;line-height:2;pointer-events:none}.empty[hidden]{display:none}.photo{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;transform-origin:top left;object-fit:fill}.photo.selected{outline:3px solid #e99c30}.item{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;transform-origin:top left;background:#fffffff0;border:1px solid #557e91;border-radius:5px;padding:6px 9px;font-weight:650;font-size:19px;white-space:pre-wrap;max-width:85%;overflow-wrap:anywhere}.item.note{font-weight:400}.item.selected{outline:3px solid #e99c30;outline-offset:2px}.arrow{position:absolute;pointer-events:none;overflow:visible;touch-action:none}.arrow .hit{stroke:transparent;stroke-width:28;pointer-events:stroke;cursor:grab}.arrow .handle{fill:#fff;stroke:#16799d;stroke-width:2;pointer-events:all;cursor:crosshair}.arrow:not(.selected) .handle{display:none}.hint{font-size:12px;color:#667985;text-align:center;line-height:1.6}aside{background:white;border-left:1px solid #cdd8df;padding:17px 12px;overflow:auto}aside h2{font-size:18px}details{border-bottom:1px solid #e3e9ed}summary{cursor:pointer;padding:15px 10px;font-weight:650}summary::marker{font-size:12px}.options{padding:0 8px 10px 25px}.options button{display:block;width:100%;text-align:left;background:#f1f6f8;border:0;margin:5px 0;font-size:14px}.muted{font-size:13px;color:#81919b}dialog{border:1px solid #c5d4dd;border-radius:12px;width:min(95vw,700px);max-height:90vh;overflow:auto;padding:18px}dialog::backdrop{background:#172a3d99}dialog h2{font-size:19px;margin:0 0 10px}dialog textarea{width:100%;font:inherit;padding:10px}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}.crop-stage{width:100%;height:min(55vh,440px);position:relative;background:#e4eaf0;touch-action:none;overflow:hidden}.crop-stage img{position:absolute;object-fit:fill;pointer-events:none}.crop-box{position:absolute;border:2px solid #167fa8;box-shadow:0 0 0 999px #172a3d77;touch-action:none;pointer-events:none}.crop-handle{position:absolute;width:18px;height:18px;background:#fff;border:2px solid #167fa8;border-radius:4px;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none}.crop-shade{display:none}@media(max-width:650px){main{grid-template-columns:minmax(0,1fr) 155px}.editor{padding:8px}aside{padding:8px 4px}aside h2{font-size:15px}.options{padding:0 4px 8px 10px}.options button{font-size:12px}nav button,nav .button{font-size:12px;padding:6px}.item{font-size:14px}}
+
+/* Version 6: compact monochrome icon toolbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:6px 14px;flex-wrap:wrap}
+.logo{width:136px;height:53px;object-fit:contain;flex-shrink:0}
+.left-tools,.right-tools{display:flex;align-items:center;gap:5px}
+.left-tools{margin-right:auto}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:45px;height:45px;border:0;background:white;color:#111;border-radius:6px;padding:7px;cursor:pointer}
+.icon-btn svg{width:29px;height:29px;display:block}
+.icon-btn:disabled{opacity:.38;cursor:not-allowed}
+.icon-btn:not(:disabled):hover,.icon-btn:not(:disabled):focus-visible{background:#e6f2f7}
+#trash{margin-left:8px}
+#trash.drag-target{background:#fce0d9;color:#b12f1c}
+.edit-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.edit-actions button{font-size:13px;padding:7px 10px}
+.category{font-weight:750;background:#e8eff3;color:#243b4a;padding:7px 9px;border-radius:5px;margin:10px 0 5px;font-size:13px}
+.free-text{display:block;width:100%;margin-top:14px;background:#e8f3f8;font-weight:700;text-align:left}
+@media(max-width:800px){.logo{width:110px;height:43px}.icon-btn{width:38px;height:40px}.icon-btn svg{width:25px;height:25px}}
+
+/* v7: fixed editor, independent template scrolling */
+html,body{height:100%;overflow:hidden}
+.app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.topbar{position:relative;flex:0 0 auto;display:flex;flex-wrap:nowrap;min-height:66px;gap:6px;padding:6px 12px}
+.left-tools{margin:0;flex-shrink:0;gap:0}
+.right-tools{margin-left:auto;flex-shrink:0;gap:0}
+.logo{position:absolute;left:40%;transform:translateX(-50%);width:125px;height:46px;pointer-events:none}
+.trash-zone{position:absolute;left:57%;transform:translateX(-50%);z-index:5}
+#trashDrop{width:58px;height:50px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#111;border-radius:8px}
+#trashDrop svg{width:32px;height:32px}
+#trashDrop.drag-target{background:#fbd7d2;color:#b42b1b;outline:3px solid #e36e5a}
+main{flex:1;min-height:0;height:auto;overflow:hidden;grid-template-columns:minmax(0,1fr) 265px}
+.editor{min-height:0;overflow:auto;justify-content:center}
+aside{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.category{background:transparent;border:0;border-radius:0;font-weight:750;color:#18232b;padding:9px 2px 4px;margin:10px 0 3px}
+.options button{background:#edf0f2}
+details:nth-of-type(2) .category:nth-of-type(1)~button{background:#eff1f2}
+.options .category+button{margin-top:4px}
+.options .category:nth-of-type(1)~button{background:#f0f1f2}
+.options .category:nth-of-type(2)~button{background:#dcebf8}
+.options .category:nth-of-type(3)~button{background:#f9e4da}
+.options .category:nth-of-type(4)~button{background:#e3f0df}
+.drag-ghost{position:fixed;z-index:1000;pointer-events:none;background:#fff;border:2px solid #16799d;border-radius:6px;padding:8px 12px;max-width:180px;box-shadow:0 4px 12px #0003;font-size:14px}
+@media(max-width:800px){.logo{left:47%;width:94px}.trash-zone{left:65%}.topbar{padding:4px}.icon-btn{width:34px}.right-tools .icon-btn{width:30px}}
+
+.options button.category-color-0{background:#f0f1f2!important}.options button.category-color-1{background:#dcebf8!important}.options button.category-color-2{background:#f9e4da!important}.options button.category-color-3{background:#e3f0df!important}
+
+/* 見出しは背景なし。クリック可能なラベルだけ淡い背景色。 */
+.options .category {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #1f2933;
+  font-weight: 750;
+  padding: 9px 2px 5px !important;
+  margin: 13px 0 4px !important;
+}
+/* カテゴリーの左に一本の線を設け、各ボタンの色と対応させる。 */
+.options {
+  --group-gap: 14px;
+}
+.options .category-color-0,
+.options .category-color-1,
+.options .category-color-2,
+.options .category-color-3 {
+  position: relative;
+  margin-left: var(--group-gap) !important;
+  width: calc(100% - var(--group-gap)) !important;
+  border-radius: 7px;
+  color: #243341;
+}
+.options button.category-color-0 { background: #ededed !important; }
+.options button.category-color-1 { background: #d8eafb !important; }
+.options button.category-color-2 { background: #f9dfd1 !important; }
+.options button.category-color-3 { background: #fff0bd !important; }
+.options button[class*="category-color-"]::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--group-gap) + 2px);
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  background: var(--group-line);
+  pointer-events: none;
+}
+.options button.category-color-0 { --group-line: #596b77; }
+.options button.category-color-1 { --group-line: #2366a5; }
+.options button.category-color-2 { --group-line: #ad572f; }
+.options button.category-color-3 { --group-line: #946300; }
+.options .category + button::before { top: 0 !important; }
+.options button:has(+ .category)::before,
+.options button:last-child::before { bottom: 0 !important; }
+
+/* Attached arrow shares the original white-outline/black-ink appearance. */
+.attached-arrow [data-end="start"]{display:none!important}
+.attached-arrow.selected [data-end="end"]{display:block}
+
+/* =====================================
+   iPhone 12 横画面用 UI調整
+   ===================================== */
+@media screen and (max-width: 950px)
+  and (max-height: 500px)
+  and (orientation: landscape) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 225px;
+  }
+  .editor button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .editor > .hint {
+    display: none;
+  }
+  html, body { background: #fff; }
+  .app { background: #e9eef2; }
+  .topbar { min-height: 48px; padding: 2px 7px; gap: 3px; }
+  .icon-btn { width: 33px; height: 36px; padding: 4px; }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .logo { height: 36px; width: 94px; }
+  #trashDrop { height: 38px; width: 42px; }
+  #trashDrop svg { height: 27px; width: 27px; }
+  .editor { padding: 5px 7px; }
+  .edit-actions { margin-top: 5px; gap: 4px; }
+  .edit-actions button { padding: 4px 6px; font-size: 11px; }
+  .editor > .hint { display: none; margin: 0; }
+  aside { padding: 6px 7px; }
+  aside h2 { margin: 3px 0 7px; }
+}
+
+/* iPhone landscape only: template panel can be collapsed. */
+#templateToggle { display: none; }
+@media screen and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  main { position: relative; }
+  #templateToggle { display: block; position: absolute; right: 225px; top: 5px;
+    z-index: 30; padding: 5px 7px; font-size: 11px; font-weight: 700;
+    background: #fff; border: 1px solid #8ca5b2; box-shadow: 0 1px 4px #0002; }
+  main.templates-closed { grid-template-columns: minmax(0,1fr) 0px; }
+  main.templates-closed aside { display: none; }
+  main.templates-closed #templateToggle { right: 5px; }
+  main.templates-closed .paper { flex-shrink: 0; }
+}
+
+/* Suppress browser double-tap zoom, without disabling app pointer/pinch handlers. */
+@supports (-webkit-touch-callout: none) {
+  html, body, .app, .topbar, main, .editor, aside, button, .paper {
+    touch-action: manipulation;
+  }
+  .paper { touch-action: none; }
+}
+
+/* A4 paper frame: internal coordinate size is constant on iPhone landscape & iPad. */
+.paper-frame { width: min(100%,900px); aspect-ratio: 297 / 210; position: relative; flex: 0 0 auto; }
+.paper-frame > .paper { width: 100%; height: 100%; }
+@media screen and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .paper-frame { aspect-ratio: auto; margin: 0 auto; }
+  .paper-frame > .paper { position: absolute; left: 0; top: 0; max-width: none; aspect-ratio: auto; }
+}
+
+/* 画面表示時は印刷用コンテナを隠す */
+#printSheet { display: none; }
+
+/* =====================================
+   iPad 第8世代（10.2インチ: 810x1080 / 1080x810）向け UI調整
+   ===================================== */
+@media screen and (min-width: 700px) and (max-width: 1180px) and (min-height: 501px) {
+  .topbar {
+    min-height: 60px;
+    padding: 6px 14px;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+  }
+  .icon-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .logo {
+    left: 44%;
+    width: 120px;
+    height: 44px;
+  }
+  .trash-zone {
+    left: 59%;
+  }
+  #trashDrop {
+    width: 52px;
+    height: 46px;
+  }
+  main {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+  .editor {
+    padding: 12px 14px;
+    overflow: hidden;
+  }
+  .paper-frame {
+    aspect-ratio: auto;
+    margin: 0 auto;
+  }
+  .paper-frame > .paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .edit-actions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .edit-actions button {
+    padding: 9px 13px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .editor > .hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+  }
+  aside {
+    padding: 12px 10px;
+  }
+  aside h2 {
+    font-size: 17px;
+    margin: 4px 0 8px;
+  }
+  summary {
+    padding: 14px 8px;
+    font-size: 15px;
+  }
+  .options button {
+    padding: 11px 10px;
+    font-size: 14px;
+    margin: 6px 0;
+    min-height: 42px;
+  }
+  #templateToggle {
+    display: block;
+    position: absolute;
+    right: 256px;
+    top: 10px;
+    z-index: 30;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff;
+    border: 1px solid #8ca5b2;
+    border-radius: 7px;
+    box-shadow: 0 2px 6px #0002;
+  }
+  main.templates-closed {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+  main.templates-closed aside {
+    display: none;
+  }
+  main.templates-closed #templateToggle {
+    right: 10px;
+  }
+  main.templates-closed .paper {
+    flex-shrink: 0;
+  }
+}
+
+/* iPad 第8世代 縦画面（810x1080）時はパネルをややコンパクトに */
+@media screen and (min-width: 700px) and (max-width: 860px) and (orientation: portrait) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 215px;
+  }
+  #templateToggle {
+    right: 221px;
+  }
+  .edit-actions button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* =====================================
+   印刷用CSS（一本化・iPad Safari 安定版）
+   body.raster-print に依存せず、@media print 時は常に #printSheet のみ出力
+   ===================================== */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .app,
+  dialog,
+  #cameraInput,
+  #templateToggle,
+  .drag-ghost {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #printSheet {
+    display: flex !important;
+    visibility: visible !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    break-before: avoid !important;
+    break-after: avoid !important;
+    break-inside: avoid !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #printSheet .print-raster {
+    display: block !important;
+    visibility: visible !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    object-fit: contain !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
