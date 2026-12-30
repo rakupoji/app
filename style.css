@@ -317,6 +317,7 @@ details:nth-of-type(2) .category:nth-of-type(1)~button{background:#eff1f2}
 
   .app,
   #homeScreen,
+  .doc-modal,
   dialog,
   #cameraInput,
   #templateToggle,
@@ -721,14 +722,45 @@ body.is-home .app { display: none; }
   .home-start-btn { min-width: 156px; font-size: 24px; }
 }
 
-/* 初めて利用される方へ・利用規約 モーダル */
+/* 初めて利用される方へ・利用規約 モーダル（iOS Safari 回転時も安定する通常オーバーレイ） */
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: #172a3d99;
+}
+.doc-modal[hidden] { display: none; }
+.doc-modal,
+.doc-modal * {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+.doc-modal-panel {
+  background: #fff;
+  border: 1px solid #c5d4dd;
+  box-shadow: 0 12px 36px #0f223344;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  color: #243341;
+}
+.doc-modal-panel footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
 .guide-dialog {
   width: min(94vw, 580px);
   max-height: 88dvh;
   padding: 20px 22px;
   border-radius: 14px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
   transition: width .18s ease;
 }
 .guide-dialog.is-large-text {
@@ -780,10 +812,11 @@ body.is-home .app { display: none; }
   display: flex;
   flex-direction: column;
   gap: 12px;
+  font-size: 13.5px;
 }
 .guide-lead {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.65;
   color: #243341;
 }
@@ -853,7 +886,7 @@ body.is-home .app { display: none; }
 .flow-arrow-accent { width: 34px; color: #1599d6; }
 .compare-note {
   margin: 8px 0 0;
-  font-size: 12.5px;
+  font-size: .92em;
   line-height: 1.5;
   color: #4f606e;
   text-align: center;
@@ -865,7 +898,7 @@ body.is-home .app { display: none; }
 .guide-points {
   margin: 0;
   padding-left: 20px;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.65;
   color: #243341;
 }
@@ -893,7 +926,7 @@ body.is-home .app { display: none; }
 }
 .guide-tip-landscape p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.5;
 }
 .guide-tip-homescreen {
@@ -904,7 +937,7 @@ body.is-home .app { display: none; }
 }
 .guide-tip-homescreen .tip-title {
   margin: 0 0 8px;
-  font-size: 12.5px;
+  font-size: .92em;
   font-weight: 700;
   color: #2c4352;
 }
@@ -936,7 +969,7 @@ body.is-home .app { display: none; }
 }
 .hs-icon svg { width: 20px; height: 20px; display: block; }
 .hs-step > span:last-child {
-  font-size: 11.5px;
+  font-size: .85em;
   font-weight: 700;
   color: #243341;
   line-height: 1.25;
@@ -951,7 +984,7 @@ body.is-home .app { display: none; }
 .homescreen-note {
   margin: 8px 0 0;
   text-align: center;
-  font-size: 12.5px;
+  font-size: .92em;
   color: #4f606e;
 }
 .guide-terms-callout {
@@ -967,7 +1000,7 @@ body.is-home .app { display: none; }
 }
 .guide-terms-callout p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.55;
   color: #4d3b14;
 }
@@ -985,68 +1018,29 @@ body.is-home .app { display: none; }
 .guide-terms-link:hover, .guide-terms-link:focus-visible { background: #fef1d4; }
 .guide-section h3 {
   margin: 0 0 6px;
-  font-size: 14.5px;
+  font-size: 1.1em;
   color: #155c80;
 }
 .guide-section ul {
   margin: 0;
   padding-left: 20px;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.65;
   color: #243341;
 }
 .guide-section li + li { margin-top: 5px; }
 .guide-terms-box {
   padding: 0 12px 10px;
-  font-size: 13.5px;
+  font-size: 1em;
   line-height: 1.65;
   color: #364754;
 }
 
-/* 「文字を大きく」ON時（iOS Safari でも確実に再描画される直接指定） */
-.guide-dialog.is-large-text .guide-lead,
-.guide-dialog.is-large-text .guide-points,
-.guide-dialog.is-large-text .guide-tip-landscape p,
-.guide-dialog.is-large-text .guide-terms-callout p,
-.guide-dialog.is-large-text .guide-section ul,
-.guide-dialog.is-large-text .guide-terms-box {
-  font-size: 17.5px;
-}
-.guide-dialog.is-large-text .guide-section h3 { font-size: 19px; }
-.guide-dialog.is-large-text .compare-note,
-.guide-dialog.is-large-text .guide-tip-homescreen .tip-title,
-.guide-dialog.is-large-text .homescreen-note { font-size: 16px; }
-.guide-dialog.is-large-text .hs-step > span:last-child { font-size: 14.5px; }
-
-/* iPhone向け：通常時はコンパクトに読みやすく、拡大時はしっかり大きく */
+/* 「文字を大きく」ON時（親 .guide-body のem基準切替＋JS直接同期） */
+.guide-dialog.is-large-text .guide-body { font-size: 17.5px; }
 @media screen and (max-width: 950px) {
-  .guide-dialog .guide-lead,
-  .guide-dialog .guide-points,
-  .guide-dialog .guide-tip-landscape p,
-  .guide-dialog .guide-terms-callout p,
-  .guide-dialog .guide-section ul,
-  .guide-dialog .guide-terms-box {
-    font-size: 12px;
-  }
-  .guide-dialog .guide-section h3 { font-size: 13px; }
-  .guide-dialog .compare-note,
-  .guide-dialog .guide-tip-homescreen .tip-title,
-  .guide-dialog .homescreen-note { font-size: 11px; }
-  .guide-dialog .hs-step > span:last-child { font-size: 10.5px; }
-
-  .guide-dialog.is-large-text .guide-lead,
-  .guide-dialog.is-large-text .guide-points,
-  .guide-dialog.is-large-text .guide-tip-landscape p,
-  .guide-dialog.is-large-text .guide-terms-callout p,
-  .guide-dialog.is-large-text .guide-section ul,
-  .guide-dialog.is-large-text .guide-terms-box {
-    font-size: 16.5px;
-  }
-  .guide-dialog.is-large-text .guide-section h3 { font-size: 18px; }
-  .guide-dialog.is-large-text .compare-note,
-  .guide-dialog.is-large-text .guide-tip-homescreen .tip-title,
-  .guide-dialog.is-large-text .homescreen-note { font-size: 15px; }
-  .guide-dialog.is-large-text .hs-step > span:last-child { font-size: 13.5px; }
+  .guide-dialog .guide-body { font-size: 12px; }
+  .guide-dialog.is-large-text .guide-body { font-size: 16.5px; }
 }
 .guide-terms-panel {
   margin-top: 8px;

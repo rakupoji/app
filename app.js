@@ -1237,9 +1237,14 @@
   }
   function syncDocFontUI() {
     const large = Boolean(appSettings.largeDocText);
-    [guideDialog, termsDialog].forEach((dlg) => {
-      if (!dlg) return;
-      dlg.classList.toggle('is-large-text', large);
+    const compact = window.innerWidth <= 950;
+    const sizePx = large ? (compact ? '16.5px' : '17.5px') : (compact ? '12px' : '13.5px');
+    [guideDialog, termsDialog].forEach((modal) => {
+      if (!modal) return;
+      const panel = modal.querySelector('.doc-modal-panel') || modal;
+      const body = modal.querySelector('.guide-body');
+      panel.classList.toggle('is-large-text', large);
+      if (body) body.style.fontSize = sizePx;
     });
     document.querySelectorAll('[data-doc-font-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(large));
@@ -1549,15 +1554,28 @@
     }
   }
 
+  function openDocModal(modal) {
+    if (!modal) return;
+    syncDocFontUI();
+    modal.hidden = false;
+    const panel = modal.querySelector('.doc-modal-panel');
+    if (panel) panel.scrollTop = 0;
+  }
+
+  function closeDocModal(modal) {
+    if (!modal) return;
+    modal.hidden = true;
+  }
+
   function openGuideDialog() {
     closeHomeMenu();
-    if (guideDialog && !guideDialog.open) guideDialog.showModal();
+    openDocModal(guideDialog);
   }
 
   function openTermsDialog() {
     closeHomeMenu();
-    if (guideDialog && guideDialog.open) guideDialog.close();
-    if (termsDialog && !termsDialog.open) termsDialog.showModal();
+    closeDocModal(guideDialog);
+    openDocModal(termsDialog);
   }
 
   function openSettingsDialog() {
@@ -1614,11 +1632,15 @@
   if (homeConfirmNo && homeConfirmDialog) {
     homeConfirmNo.addEventListener('click', () => homeConfirmDialog.close());
   }
-  if (guideClose && guideDialog) guideClose.addEventListener('click', () => guideDialog.close());
-  if (termsClose && termsDialog) termsClose.addEventListener('click', () => termsDialog.close());
+  if (guideClose && guideDialog) guideClose.addEventListener('click', () => closeDocModal(guideDialog));
+  if (termsClose && termsDialog) termsClose.addEventListener('click', () => closeDocModal(termsDialog));
   if (settingsClose && settingsDialog) settingsClose.addEventListener('click', () => settingsDialog.close());
-  bindBackdropClose(guideDialog);
-  bindBackdropClose(termsDialog);
+  [guideDialog, termsDialog].forEach((modal) => {
+    if (!modal) return;
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeDocModal(modal);
+    });
+  });
   bindBackdropClose(settingsDialog);
   bindBackdropClose(homeConfirmDialog);
 
@@ -1639,11 +1661,17 @@
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && homeMenuPanel && !homeMenuPanel.hidden) {
+    if (event.key !== 'Escape') return;
+    if (termsDialog && !termsDialog.hidden) { closeDocModal(termsDialog); return; }
+    if (guideDialog && !guideDialog.hidden) { closeDocModal(guideDialog); return; }
+    if (homeMenuPanel && !homeMenuPanel.hidden) {
       closeHomeMenu();
       if (homeMenuBtn) homeMenuBtn.focus();
     }
   });
+
+  window.addEventListener('resize', () => requestAnimationFrame(syncDocFontUI));
+  window.addEventListener('orientationchange', () => setTimeout(syncDocFontUI, 120));
 
   document.querySelectorAll('[data-doc-font-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
