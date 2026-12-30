@@ -1240,7 +1240,6 @@
     [guideDialog, termsDialog].forEach((dlg) => {
       if (!dlg) return;
       dlg.classList.toggle('is-large-text', large);
-      dlg.style.setProperty('--doc-font-size', large ? '18px' : '14px');
     });
     document.querySelectorAll('[data-doc-font-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(large));
