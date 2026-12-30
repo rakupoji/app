@@ -1,6 +1,172 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>らくポジ 試作9.4（印刷＋PDFサロゲート版）</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="app"><header class="topbar"><nav class="left-tools"><button type="button" id="settings" class="icon-btn" aria-label="設定（今後実装）" title="設定（今後実装）" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 2 3-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-3-2-3 2-4 3 1 3-1z"/></svg></button><button type="button" id="save" class="icon-btn" aria-label="保存（今後実装）" title="保存（今後実装）" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h15l3 3v15H3zM7 3v7h10V3M7 21v-8h10v8"/></svg></button><button type="button" id="print" class="icon-btn" aria-label="印刷" title="印刷"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H3V9h18v9h-3M6 15h12v7H6z"/></svg></button><button type="button" id="exportPdf" class="icon-btn" aria-label="PDF保存・共有" title="PDF保存・共有"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><text x="12" y="17.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">PDF</text></svg></button><button type="button" id="camera" class="icon-btn" aria-label="カメラで撮影" title="カメラで撮影"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/><path d="M20 1v6M17 4h6"/></svg></button><label class="icon-btn" title="アルバムから挿入" aria-label="アルバムから挿入"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="17" height="16" rx="1"/><path d="M6 3h17v16M5 18l5-6 4 4 2-2 3 4"/></svg><input id="upload" type="file" accept="image/*" hidden></label></nav><img class="logo" src="./assets/images/logo.png" alt="らくポジ"><div class="trash-zone"><button id="trashDrop" type="button" aria-label="ゴミ箱へドラッグして削除" title="ここへドラッグして削除"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 16h10l1-16M10 10v8M14 10v8"/></svg></button></div><nav class="right-tools"><button type="button" id="undo" class="icon-btn" aria-label="元に戻す" title="元に戻す"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M3 12h11a7 7 0 0 1 0 14"/></svg></button><button type="button" id="redo" class="icon-btn" aria-label="やり直す" title="やり直す"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 6 6-6 6m6-6H10a7 7 0 0 0 0 14"/></svg></button></nav></header><main><button type="button" id="templateToggle" aria-controls="templatePanel" aria-expanded="true" aria-label="テンプレートを閉じる">▶ 閉じる</button><section class="editor"><div id="paperFrame" class="paper-frame"><div id="paper" class="paper"><div id="photoLayer" class="photo-layer"></div><div id="itemsLayer" class="items-layer"></div><div id="empty" class="empty">写真を読み込むとここに表示されます<br>写真なしでもテンプレートを配置できます</div></div></div><div class="edit-actions"><button id="cropButton">トリミング</button><button id="editButton">文字を編集</button><button id="minus">− 小さく</button><button id="plus">＋ 大きく</button><button id="remove">選択を削除</button><button id="clear">配置を全削除</button></div><p class="hint">矢印を選択すると両端の丸をドラッグできます。写真は常に最背面です。写真を選択してトリミングできます。</p></section><aside id="templatePanel"><h2>テンプレート</h2><details><summary>矢印</summary><div class="options"><button data-arrow="right">→ 右向き</button><button data-arrow="left">← 左向き</button><button data-arrow="up">↑ 上向き</button><button data-arrow="down">↓ 下向き</button></div></details><details><summary>ラベル</summary><div class="options"><div class="category">ポジショニング用品</div><button data-text="クッション">クッション</button><button data-text="三角マット">三角マット</button><button data-text="枕">枕</button><button data-text="ハンドクッション">ハンドクッション</button><button data-text="タオル">タオル</button><button data-text="ビーズクッション">ビーズクッション</button><button data-text="円座">円座</button><div class="category">ベッド設定</div><button data-text="頭側ギャッジアップ：約○度">頭側ギャッジアップ：約○度</button><button data-text="足側ギャッジアップ：約○度">足側ギャッジアップ：約○度</button><button data-text="ベッド最低床">ベッド最低床</button><div class="category">姿勢</div><button data-text="背臥位">背臥位</button><button data-text="右半側臥位">右半側臥位</button><button data-text="左半側臥位">左半側臥位</button><div class="category">目的</div><button data-text="褥瘡予防">褥瘡予防</button><button data-text="亜脱臼予防">亜脱臼予防</button><button data-text="疼痛予防">疼痛予防</button><button data-text="食事">食事</button></div></details><details><summary>文章</summary><div class="options"><div class="category">ポジショニング</div><button data-note="臀部の下まで入れる">臀部の下まで入れる</button><button data-note="肩甲骨の下まで入れる">肩甲骨の下まで入れる</button><button data-note="もも裏に入れる">もも裏に入れる</button><button data-note="踵は浮かせる">踵は浮かせる</button><button data-note="足部が柵へ触れないように">足部が柵へ触れないように</button><div class="category">注意喚起</div><button data-note="退室時，ベッドは最低床に">退室時，ベッドは最低床に</button><button data-note="退室時，センサー確認">退室時，センサー確認</button><button data-note="ナースコールを届く場所に">ナースコールを届く場所に</button><button data-note="リハ終了後は体位変換してください．">リハ終了後は体位変換してください．</button><div class="category">その他</div><button data-note="〇〇様 ポジショニング">〇〇様 ポジショニング</button><button data-note="食事のポジショニング">食事のポジショニング</button></div></details><details><summary>マイテンプレート</summary><p class="muted">登録機能は今後追加します。</p></details><button id="freeText" class="free-text">＋ 自由入力</button></aside></main></div>
+<body class="is-home">
+<section id="homeScreen" class="home-screen" aria-label="ホーム画面">
+  <div class="home-topbar home-ui-reveal">
+    <div class="home-menu-wrap">
+      <button type="button" id="homeMenuBtn" class="home-meta-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="homeMenuPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>メニュー</span>
+      </button>
+      <div id="homeMenuPanel" class="home-menu-panel" role="menu" hidden>
+        <button type="button" id="menuSettingsBtn" class="home-menu-item" role="menuitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 2 3-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-3-2-3 2-4 3 1 3-1z"/></svg>
+          <span>設定</span>
+        </button>
+        <button type="button" id="menuTermsBtn" class="home-menu-item" role="menuitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/><path d="M15.5 8h3M15.5 11.5h3M15.5 15h2"/></svg>
+          <span>利用規約</span>
+        </button>
+        <button type="button" class="home-menu-item is-soon" role="menuitem" disabled aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>ご意見・質問</span>
+          <small>準備中</small>
+        </button>
+        <button type="button" class="home-menu-item is-soon" role="menuitem" disabled aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h2l1-2 2 4 1-2h2"/></svg>
+          <span>ポジショニングについて</span>
+          <small>準備中</small>
+        </button>
+      </div>
+    </div>
+    <p class="home-pilot-note">※アプリはパイロット段階です。</p>
+  </div>
+  <div class="home-center">
+    <div id="homeLogoStage" class="home-logo-stage" data-logo-mode="layered" role="img" aria-label="らくポジ">
+      <img class="home-logo-layer home-logo-cushion" src="./assets/images/logo-cushion.png" alt="" aria-hidden="true" decoding="async">
+      <img class="home-logo-layer home-logo-raku" src="./assets/images/logo-raku.png" alt="" aria-hidden="true" decoding="async">
+      <img class="home-logo-layer home-logo-poji" src="./assets/images/logo-poji.png" alt="" aria-hidden="true" decoding="async">
+      <button type="button" id="homeCushionHit" class="home-cushion-hit" aria-label="クッションを動かす"></button>
+      <img id="homeLogoFallbackImg" class="home-logo-fallback-img" src="./assets/images/logo-full.png" alt="らくポジ" hidden>
+      <span id="homeLogoFallbackText" class="home-logo-fallback-text" hidden><span class="fb-raku">らく</span><span class="fb-poji">ポジ</span></span>
+    </div>
+    <div class="home-subtitle-wrap home-ui-reveal">
+      <p class="home-subtitle">ポジショニングシート簡易作成ツール</p>
+    </div>
+    <div class="home-actions home-ui-reveal">
+      <button type="button" id="homeStartBtn" class="home-start-btn" aria-label="編集画面をはじめる">
+        <span class="home-start-label">Start</span>
+        <svg class="home-start-chevrons" viewBox="0 0 42 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8-8 8"/><path d="M16 4l8 8-8 8"/><path d="M28 4l8 8-8 8"/></svg>
+      </button>
+      <button type="button" id="homeCameraBtn" class="home-camera-btn" aria-label="カメラで撮影してはじめる">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/><path d="M20 1v6M17 4h6"/></svg>
+        <span>撮影</span>
+      </button>
+    </div>
+  </div>
+  <footer class="home-footer home-ui-reveal">
+    <button type="button" id="homeGuideBtn" class="home-guide-btn">
+      <svg class="home-beginner-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7 5 2.5v13L12 21z" fill="#18232b"/><path d="M12 7 19 2.5v13L12 21z" fill="#fff" stroke="#18232b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>初めて利用される方へ</span>
+    </button>
+  </footer>
+</section>
+<div class="app"><header class="topbar"><nav class="left-tools"><button type="button" id="settings" class="icon-btn" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 2 3-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-3-2-3 2-4 3 1 3-1z"/></svg></button><button type="button" id="save" class="icon-btn" aria-label="保存（今後実装）" title="保存（今後実装）" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h15l3 3v15H3zM7 3v7h10V3M7 21v-8h10v8"/></svg></button><button type="button" id="print" class="icon-btn" aria-label="印刷" title="印刷"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H3V9h18v9h-3M6 15h12v7H6z"/></svg></button><button type="button" id="exportPdf" class="icon-btn" aria-label="PDF保存・共有" title="PDF保存・共有"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><text x="12" y="17.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">PDF</text></svg></button><button type="button" id="camera" class="icon-btn" aria-label="カメラで撮影" title="カメラで撮影"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/><path d="M20 1v6M17 4h6"/></svg></button><label class="icon-btn" title="アルバムから挿入" aria-label="アルバムから挿入"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="17" height="16" rx="1"/><path d="M6 3h17v16M5 18l5-6 4 4 2-2 3 4"/></svg><input id="upload" type="file" accept="image/*" hidden></label></nav><button type="button" id="homeBackBtn" class="logo-btn" aria-label="ホーム画面へ戻る" title="ホーム画面へ戻る"><img class="logo-img" src="./assets/images/logo-full.png" alt="らくポジ"></button><div class="trash-zone"><button id="trashDrop" type="button" aria-label="ゴミ箱へドラッグして削除" title="ここへドラッグして削除"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 16h10l1-16M10 10v8M14 10v8"/></svg></button></div><nav class="right-tools"><button type="button" id="undo" class="icon-btn" aria-label="元に戻す" title="元に戻す"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M3 12h11a7 7 0 0 1 0 14"/></svg></button><button type="button" id="redo" class="icon-btn" aria-label="やり直す" title="やり直す"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 6 6-6 6m6-6H10a7 7 0 0 0 0 14"/></svg></button></nav></header><main><button type="button" id="templateToggle" aria-controls="templatePanel" aria-expanded="true" aria-label="テンプレートを閉じる">▶ 閉じる</button><section class="editor"><div id="paperFrame" class="paper-frame"><div id="paper" class="paper"><div id="photoLayer" class="photo-layer"></div><div id="mosaicLayer" class="mosaic-layer"></div><div id="itemsLayer" class="items-layer"></div><div id="photoOverlay" class="photo-overlay" aria-hidden="true"></div><div id="empty" class="empty">写真を読み込むとここに表示されます<br>写真なしでもテンプレートを配置できます</div></div></div><div class="edit-actions"><button id="cropButton">トリミング</button><button id="editButton">文字を編集</button><button id="minus">− 小さく</button><button id="plus">＋ 大きく</button><button id="remove">選択を削除</button><button id="clear">配置を全削除</button></div><p class="hint">矢印・写真・モザイクは選択すると丸をドラッグして向きを変えられます。写真は常に最背面です。写真を選択してトリミングできます。</p></section><aside id="templatePanel"><h2>テンプレート</h2><details><summary>モザイク</summary><div class="options"><button data-mosaic="square">■ 正方形</button><button data-mosaic="rect">▬ 長方形</button><button data-mosaic="circle">● 丸型</button></div></details><details><summary>ラベル</summary><div class="options"><div class="category">ポジショニング用品</div><button data-text="クッション">クッション</button><button data-text="三角マット">三角マット</button><button data-text="枕">枕</button><button data-text="ハンドクッション">ハンドクッション</button><button data-text="タオル">タオル</button><button data-text="ビーズクッション">ビーズクッション</button><div class="category">ベッド設定</div><button data-text="頭側ギャッジアップ：約○度">頭側ギャッジアップ：約○度</button><button data-text="足側ギャッジアップ：約○度">足側ギャッジアップ：約○度</button><button data-text="ベッド最低床">ベッド最低床</button><div class="category">姿勢</div><button data-text="背臥位">背臥位</button><button data-text="右半側臥位">右半側臥位</button><button data-text="左半側臥位">左半側臥位</button><div class="category">目的</div><button data-text="褥瘡予防">褥瘡予防</button><button data-text="亜脱臼予防">亜脱臼予防</button><button data-text="疼痛予防">疼痛予防</button><button data-text="食事">食事</button></div></details><details><summary>文章</summary><div class="options"><div class="category">ポジショニング</div><button data-note="臀部の下まで入れる">臀部の下まで入れる</button><button data-note="肩甲骨の下まで入れる">肩甲骨の下まで入れる</button><button data-note="もも裏に入れる">もも裏に入れる</button><button data-note="踵は浮かせる">踵は浮かせる</button><button data-note="足部が柵へ触れないように">足部が柵へ触れないように</button><div class="category">注意喚起</div><button data-note="退室時，ベッドは最低床に">退室時，ベッドは最低床に</button><button data-note="退室時，センサー確認">退室時，センサー確認</button><button data-note="ナースコールを届く場所に">ナースコールを届く場所に</button><button data-note="リハ終了後は体位変換してください．">リハ終了後は体位変換してください．</button><button data-note="シーツは張りすぎないように">シーツは張りすぎないように</button><div class="category">その他</div><button data-note="〇〇様 ポジショニング">〇〇様 ポジショニング</button><button data-note="食事のポジショニング">食事のポジショニング</button></div></details><details><summary>矢印</summary><div class="options"><button data-arrow="right">→ 右向き</button><button data-arrow="left">← 左向き</button><button data-arrow="up">↑ 上向き</button><button data-arrow="down">↓ 下向き</button></div></details><details><summary>マイテンプレート</summary><p class="muted">登録機能は今後追加します。</p></details><button id="freeText" class="free-text">＋ 自由入力</button></aside></main></div>
 <dialog id="textDialog"><h2>文字を編集</h2><textarea id="textInput" rows="5" maxlength="500"></textarea><footer><button id="textCancel">キャンセル</button><button id="textApply">反映する</button></footer></dialog>
 <dialog id="cropDialog"><h2>写真をトリミング</h2><p class="hint">青い枠の辺や角をドラッグして、残す範囲を指定してください。</p><div id="cropStage" class="crop-stage"><img id="cropImage" alt="トリミングする写真"><div id="cropShade" class="crop-shade"></div><div id="cropBox" class="crop-box"></div></div><footer><button id="cropCancel">キャンセル</button><button id="cropReset">範囲を戻す</button><button id="cropApply">完了</button></footer></dialog>
+<dialog id="guideDialog" class="guide-dialog" aria-labelledby="guideDialogTitle">
+  <h2 id="guideDialogTitle">初めて利用される方へ</h2>
+  <div class="guide-body">
+    <p class="guide-lead">「撮影 → テンプレ配置 → 印刷・PDF出力」まで、タブレットやスマホだけで完結するポジショニングシート簡易作成ツールです。</p>
+    <div class="guide-compare" aria-label="従来の手順とらくポジの比較">
+      <div class="compare-row compare-old">
+        <div class="compare-badge">従来</div>
+        <div class="compare-flow">
+          <div class="flow-node">
+            <svg viewBox="0 0 54 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="24" height="17" rx="3"/><path d="M9 10l2-3h8l2 3"/><circle cx="15" cy="18.5" r="4"/><rect x="34" y="6" width="14" height="24" rx="2.5"/><path d="M39 26h4"/></svg>
+            <span>撮影</span>
+          </div>
+          <svg class="flow-arrow" viewBox="0 0 28 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h22M19 3l5 5-5 5"/></svg>
+          <div class="flow-node">
+            <svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="24" height="18" rx="2"/><path d="M11 29h8M15 24v5"/><rect x="30" y="6" width="9" height="23" rx="1.5"/><path d="M33 11h3M33 15h3"/></svg>
+            <span>PC取り込み・編集</span>
+          </div>
+          <svg class="flow-arrow" viewBox="0 0 28 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h22M19 3l5 5-5 5"/></svg>
+          <div class="flow-node">
+            <svg viewBox="0 0 38 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12V6h18v6M7 24H4V12h30v12h-3M10 20h18v10H10z"/><path d="M14 25h10"/></svg>
+            <span>印刷</span>
+          </div>
+        </div>
+        <p class="compare-note">SDカード等でPCに取り込み、Word・PowerPointで編集してから印刷</p>
+      </div>
+      <div class="compare-row compare-new">
+        <div class="compare-badge compare-badge-logo"><img id="guideCompareLogo" src="./assets/images/logo-full.png" alt="らくポジ"></div>
+        <div class="compare-flow">
+          <div class="flow-node">
+            <svg viewBox="0 0 58 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="32" height="24" rx="3"/><circle cx="19" cy="26.5" r="1" fill="currentColor"/><rect x="41" y="9" width="13" height="22" rx="2.5"/><path d="M46 27.5h3"/></svg>
+            <span>撮影・テンプレ作成</span>
+          </div>
+          <svg class="flow-arrow flow-arrow-accent" viewBox="0 0 38 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h32M28 3l6 5-6 5"/></svg>
+          <div class="flow-node">
+            <svg viewBox="0 0 38 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12V6h18v6M7 24H4V12h30v12h-3M10 20h18v10H10z"/><path d="M14 25h10"/></svg>
+            <span>そのまま印刷</span>
+          </div>
+        </div>
+        <p class="compare-note">テンプレート配置でかんたん作成。PCを通さずその場で印刷・PDF出力</p>
+      </div>
+    </div>
+    <ul class="guide-points">
+      <li><strong>かんたん操作</strong>：矢印・モザイク・ラベル・文章をタップで配置し、直感的に仕上げられます。</li>
+      <li><strong>業務の高速化</strong>：SDカードを使ったり、PCへ取り込む必要がありません。</li>
+      <li><strong>端末内で処理</strong>：写真や作成データは外部サーバーへ送信せず、お使いの端末内のみで処理します。</li>
+    </ul>
+    <div class="guide-terms-callout">
+      <p>安心してご利用いただくため、ご使用前に必ず<strong>利用規約</strong>をお読みください。</p>
+      <button type="button" id="guideOpenTerms" class="guide-terms-link">利用規約を読む</button>
+    </div>
+  </div>
+  <footer><button type="button" id="guideClose" class="guide-close-btn">閉じる</button></footer>
+</dialog>
+<dialog id="termsDialog" class="guide-dialog" aria-labelledby="termsDialogTitle">
+  <h2 id="termsDialogTitle">利用規約</h2>
+  <div class="guide-body">
+    <section class="guide-section">
+      <h3>1. 個人情報への配慮</h3>
+      <ul>
+        <li>患者様・利用者様の顔、名札、部屋番号、他の利用者様の映り込みにご注意ください。</li>
+        <li>編集画面には「モザイク」や「トリミング」機能をご用意しています。個人情報保護のためご活用ください。</li>
+        <li>個人情報の取り扱いについては、所属する院内・施設内のルールに従ってください。</li>
+      </ul>
+    </section>
+    <section class="guide-section">
+      <h3>2. データの取り扱い</h3>
+      <ul>
+        <li>写真の読み込み・編集・印刷・PDF作成はすべてお使いの端末内（ブラウザ内）のみで処理され、外部サーバーへ送信・保存されません。</li>
+        <li>端末の取り扱い、撮影、印刷物および出力データの管理については、所属する院内・施設内のルールに従ってご利用ください。</li>
+      </ul>
+    </section>
+    <section class="guide-section">
+      <h3>3. 利用規約・免責事項</h3>
+      <ul>
+        <li>本ツールはポジショニング手順の記録・共有を補助するものであり、医学的判断や安全の最終確認は担当者の責任において行ってください。</li>
+      </ul>
+      <div class="guide-terms-box guide-terms-panel">
+        <p><strong>第1条（目的）</strong> 本ツール「らくポジ」は、医療・介護従事者によるポジショニング手順書作成の業務補助を目的としています。</p>
+        <p><strong>第2条（免責）</strong> 本ツールの出力内容（画像・文字・PDF・印刷物）の正確性・臨床的妥当性は利用者が確認するものとし、利用により生じた損害について開発者は一切の責任を負いません。</p>
+        <p><strong>第3条（禁止事項・プライバシー）</strong> 法令および各施設の個人情報保護規定に反する撮影・共有・持ち出しを行わないでください。</p>
+      </div>
+    </section>
+  </div>
+  <footer><button type="button" id="termsClose" class="guide-close-btn">閉じる</button></footer>
+</dialog>
+<dialog id="settingsDialog" class="guide-dialog settings-dialog" aria-labelledby="settingsDialogTitle">
+  <h2 id="settingsDialogTitle">設定</h2>
+  <div class="guide-body">
+    <fieldset class="settings-group">
+      <legend>効果音</legend>
+      <div class="sound-options">
+        <label class="sound-option">
+          <input type="radio" name="soundEnabled" value="on">
+          <strong>ON</strong>
+        </label>
+        <label class="sound-option">
+          <input type="radio" name="soundEnabled" value="off">
+          <strong>OFF</strong>
+        </label>
+      </div>
+    </fieldset>
+    <p class="settings-privacy-note">※ 設定はこの端末のブラウザ内のみに保存され、外部サーバーへは送信されません。</p>
+  </div>
+  <footer><button type="button" id="settingsClose" class="guide-close-btn">閉じる</button></footer>
+</dialog>
 <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><div id="printSheet" aria-hidden="true"></div><script src="app.js"></script></body></html>
