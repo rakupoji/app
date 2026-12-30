@@ -1206,6 +1206,9 @@
   const termsClose = $('termsClose');
   const settingsDialog = $('settingsDialog');
   const settingsClose = $('settingsClose');
+  const homeConfirmDialog = $('homeConfirmDialog');
+  const homeConfirmYes = $('homeConfirmYes');
+  const homeConfirmNo = $('homeConfirmNo');
 
   // =====================================
   // ローカル設定（端末ブラウザ内のみ・外部送信なし）
@@ -1594,13 +1597,31 @@
   if (menuTermsBtn) menuTermsBtn.addEventListener('click', openTermsDialog);
   if (editorSettingsBtn) editorSettingsBtn.addEventListener('click', openSettingsDialog);
   if (guideOpenTerms) guideOpenTerms.addEventListener('click', openTermsDialog);
-  if (homeBackBtn) homeBackBtn.addEventListener('click', () => showHomeScreen({ replayAnimation: true }));
+  if (homeBackBtn) {
+    homeBackBtn.addEventListener('click', () => {
+      if (homeConfirmDialog) {
+        if (!homeConfirmDialog.open) homeConfirmDialog.showModal();
+      } else {
+        showHomeScreen({ replayAnimation: true });
+      }
+    });
+  }
+  if (homeConfirmYes && homeConfirmDialog) {
+    homeConfirmYes.addEventListener('click', () => {
+      homeConfirmDialog.close();
+      showHomeScreen({ replayAnimation: true });
+    });
+  }
+  if (homeConfirmNo && homeConfirmDialog) {
+    homeConfirmNo.addEventListener('click', () => homeConfirmDialog.close());
+  }
   if (guideClose && guideDialog) guideClose.addEventListener('click', () => guideDialog.close());
   if (termsClose && termsDialog) termsClose.addEventListener('click', () => termsDialog.close());
   if (settingsClose && settingsDialog) settingsClose.addEventListener('click', () => settingsDialog.close());
   bindBackdropClose(guideDialog);
   bindBackdropClose(termsDialog);
   bindBackdropClose(settingsDialog);
+  bindBackdropClose(homeConfirmDialog);
 
   if (settingsDialog) {
     settingsDialog.querySelectorAll('input[name="soundEnabled"]').forEach((input) => {

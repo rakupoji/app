@@ -1083,3 +1083,21 @@ body.is-home .app { display: none; }
 @media screen and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
   .home-menu-item { min-height: 38px; padding: 6px 10px; font-size: 13px; }
 }
+
+/* ホーム戻り確認モーダル */
+.confirm-dialog { width: min(92vw, 380px); }
+.confirm-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4f606e;
+}
+.confirm-no-btn {
+  min-width: 96px;
+  min-height: 42px;
+  font-weight: 700;
+  background: #f3f7fa;
+  border-color: #c5d4dd;
+  color: #243341;
+}
+.confirm-no-btn:hover, .confirm-no-btn:focus-visible { background: #e6eff5; }
