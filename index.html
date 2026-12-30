@@ -65,7 +65,10 @@
 <dialog id="textDialog"><h2>文字を編集</h2><textarea id="textInput" rows="5" maxlength="500"></textarea><footer><button id="textCancel">キャンセル</button><button id="textApply">反映する</button></footer></dialog>
 <dialog id="cropDialog"><h2>写真をトリミング</h2><p class="hint">青い枠の辺や角をドラッグして、残す範囲を指定してください。</p><div id="cropStage" class="crop-stage"><img id="cropImage" alt="トリミングする写真"><div id="cropShade" class="crop-shade"></div><div id="cropBox" class="crop-box"></div></div><footer><button id="cropCancel">キャンセル</button><button id="cropReset">範囲を戻す</button><button id="cropApply">完了</button></footer></dialog>
 <dialog id="guideDialog" class="guide-dialog" aria-labelledby="guideDialogTitle">
-  <h2 id="guideDialogTitle">初めて利用される方へ</h2>
+  <div class="guide-dialog-head">
+    <h2 id="guideDialogTitle">初めて利用される方へ</h2>
+    <button type="button" class="doc-font-toggle" data-doc-font-toggle aria-pressed="false">文字を大きく</button>
+  </div>
   <div class="guide-body">
     <p class="guide-lead">「撮影 → テンプレ配置 → 印刷・PDF出力」まで、タブレットやスマホだけで完結するポジショニングシート簡易作成ツールです。</p>
     <div class="guide-compare" aria-label="従来の手順とらくポジの比較">
@@ -110,6 +113,37 @@
       <li><strong>業務の高速化</strong>：SDカードを使ったり、PCへ取り込む必要がありません。</li>
       <li><strong>端末内で処理</strong>：写真や作成データは外部サーバーへ送信せず、お使いの端末内のみで処理します。</li>
     </ul>
+    <div class="guide-tips">
+      <div class="guide-tip-landscape">
+        <svg viewBox="0 0 46 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="32" height="20" rx="3.5"/><circle cx="32" cy="16" r="1" fill="currentColor"/><path d="M39 7a7 7 0 0 1 3 6"/><path d="M40 11l2 2 2-2"/></svg>
+        <p><strong>iPadやiPhoneは横向きにしてご利用ください。</strong></p>
+      </div>
+      <div class="guide-tip-homescreen">
+        <p class="tip-title">アプリのようにすぐ開くには（iPhone / iPad）</p>
+        <div class="homescreen-steps" aria-label="Safariからホーム画面に追加する手順">
+          <div class="hs-step">
+            <span class="hs-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" fill-opacity=".2"/></svg></span>
+            <span>SafariでURLを開く</span>
+          </div>
+          <span class="hs-sep" aria-hidden="true">›</span>
+          <div class="hs-step">
+            <span class="hs-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="6.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="17.5" cy="12" r="1.8"/></svg></span>
+            <span>⋯</span>
+          </div>
+          <span class="hs-sep" aria-hidden="true">›</span>
+          <div class="hs-step">
+            <span class="hs-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>
+            <span>共有</span>
+          </div>
+          <span class="hs-sep" aria-hidden="true">›</span>
+          <div class="hs-step">
+            <span class="hs-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8v8M8 12h8"/></svg></span>
+            <span>ホーム画面に追加</span>
+          </div>
+        </div>
+        <p class="homescreen-note">この順番で押すと、ホーム画面から起動できるようになります。</p>
+      </div>
+    </div>
     <div class="guide-terms-callout">
       <p>安心してご利用いただくため、ご使用前に必ず<strong>利用規約</strong>をお読みください。</p>
       <button type="button" id="guideOpenTerms" class="guide-terms-link">利用規約を読む</button>
@@ -118,7 +152,10 @@
   <footer><button type="button" id="guideClose" class="guide-close-btn">閉じる</button></footer>
 </dialog>
 <dialog id="termsDialog" class="guide-dialog" aria-labelledby="termsDialogTitle">
-  <h2 id="termsDialogTitle">利用規約</h2>
+  <div class="guide-dialog-head">
+    <h2 id="termsDialogTitle">利用規約</h2>
+    <button type="button" class="doc-font-toggle" data-doc-font-toggle aria-pressed="false">文字を大きく</button>
+  </div>
   <div class="guide-body">
     <section class="guide-section">
       <h3>1. 個人情報への配慮</h3>

@@ -1214,13 +1214,14 @@
   function loadSettings() {
     try {
       const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-      if (!raw) return { soundEnabled: true };
+      if (!raw) return { soundEnabled: true, largeDocText: false };
       const parsed = JSON.parse(raw);
-      if (typeof parsed?.soundEnabled === 'boolean') return { soundEnabled: parsed.soundEnabled };
-      if (parsed?.soundType === 'silent' || parsed?.soundType === 'off') return { soundEnabled: false };
-      return { soundEnabled: true };
+      const largeDocText = Boolean(parsed?.largeDocText);
+      if (typeof parsed?.soundEnabled === 'boolean') return { soundEnabled: parsed.soundEnabled, largeDocText };
+      if (parsed?.soundType === 'silent' || parsed?.soundType === 'off') return { soundEnabled: false, largeDocText };
+      return { soundEnabled: true, largeDocText };
     } catch (_) {
-      return { soundEnabled: true };
+      return { soundEnabled: true, largeDocText: false };
     }
   }
   const appSettings = loadSettings();
@@ -1231,12 +1232,26 @@
       // プライベートブラウズ等で保存不可の場合も動作を継続
     }
   }
-  function syncSettingsUI() {
-    if (!settingsDialog) return;
-    const expected = appSettings.soundEnabled ? 'on' : 'off';
-    settingsDialog.querySelectorAll('input[name="soundEnabled"]').forEach((input) => {
-      input.checked = input.value === expected;
+  function syncDocFontUI() {
+    const large = Boolean(appSettings.largeDocText);
+    [guideDialog, termsDialog].forEach((dlg) => {
+      if (!dlg) return;
+      dlg.classList.toggle('is-large-text', large);
+      dlg.style.setProperty('--doc-font-size', large ? '18px' : '14px');
     });
+    document.querySelectorAll('[data-doc-font-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(large));
+      btn.textContent = large ? '標準サイズに戻す' : '文字を大きく';
+    });
+  }
+  function syncSettingsUI() {
+    if (settingsDialog) {
+      const expected = appSettings.soundEnabled ? 'on' : 'off';
+      settingsDialog.querySelectorAll('input[name="soundEnabled"]').forEach((input) => {
+        input.checked = input.value === expected;
+      });
+    }
+    syncDocFontUI();
   }
 
   function isHomeActive() {
@@ -1608,6 +1623,14 @@
       closeHomeMenu();
       if (homeMenuBtn) homeMenuBtn.focus();
     }
+  });
+
+  document.querySelectorAll('[data-doc-font-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      appSettings.largeDocText = !appSettings.largeDocText;
+      saveSettings();
+      syncDocFontUI();
+    });
   });
 
   syncSettingsUI();
